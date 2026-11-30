@@ -137,5 +137,11 @@ export function PixelField() {
     };
   }, []);
 
-  return <canvas className="pixel-field" ref={canvasRef} aria-hidden="true" />;
+  return (
+    <canvas
+      className="pixel-field pointer-events-none fixed inset-0 z-0 opacity-[0.78]"
+      ref={canvasRef}
+      aria-hidden="true"
+    />
+  );
 }

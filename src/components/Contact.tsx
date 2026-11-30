@@ -16,20 +16,26 @@ export function Contact() {
   };
 
   return (
-    <section className="section section--contact" id="contact">
-      <div className="container">
-        <Panel title="contact" path="contact.md" className="panel--contact">
-          <p className="panel__lead">
-            Full-stack, DevOps and security are all fair game. I like work where I can own the messy parts — from a bug in the UI to a locked-down deployment.
+    <section className="pb-12 pt-4" id="contact">
+      <div className="mx-auto w-full max-w-[1120px] px-5 max-[680px]:px-3">
+        <Panel title="contact" path="contact.md">
+          <p className="mt-[0.7rem] max-w-[44rem] text-[0.9rem] text-muted">
+            Full-stack, DevOps and security are all fair game. I like work where I can own the messy
+            parts — from a bug in the UI to a locked-down deployment.
           </p>
 
-          <p className="contact__label">Email</p>
-          <div className="contact__email-row">
-            <a className="contact__email" href={`mailto:${profile.email}`}>
+          <p className="mt-4 font-mono text-[0.72rem] font-bold uppercase tracking-[0.08em] text-accent">
+            Email
+          </p>
+          <div className="mt-[0.3rem] flex items-center justify-between gap-3">
+            <a
+              className="break-all text-base font-bold transition-colors hover:text-accent"
+              href={`mailto:${profile.email}`}
+            >
               {profile.email}
             </a>
             <button
-              className="icon-button"
+              className="grid h-[34px] min-w-[46px] flex-none place-items-center rounded-md border border-line bg-transparent px-2 font-mono text-[0.65rem] font-bold text-muted transition-colors hover:border-accent hover:text-accent"
               type="button"
               onClick={copyEmail}
               aria-label={copied ? 'Email copied' : 'Copy email address'}
@@ -39,18 +45,25 @@ export function Contact() {
             </button>
           </div>
 
-          <p className="contact__label">Elsewhere</p>
-          <ul className="contact__links">
+          <p className="mt-4 font-mono text-[0.72rem] font-bold uppercase tracking-[0.08em] text-accent">
+            Elsewhere
+          </p>
+          <ul className="mt-[0.3rem] flex flex-wrap gap-4">
             {profile.socials.map((social) => (
               <li key={social.label}>
-                <a href={social.href} target="_blank" rel="noreferrer">
+                <a
+                  className="inline-flex items-center text-[0.84rem] font-semibold text-ink transition-colors hover:text-accent"
+                  href={social.href}
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   {social.label} ↗
                 </a>
               </li>
             ))}
           </ul>
 
-          <p className="contact__note">
+          <p className="mt-[1.1rem] border-t border-line pt-[0.9rem] text-[0.82rem] text-muted">
             Based in {profile.location} · {profile.availability}
           </p>
         </Panel>

@@ -10,11 +10,14 @@ export default function App() {
   return (
     <>
       <PixelField />
-      <a className="skip-link" href="#main">
+      <a
+        className="fixed left-4 top-[-100px] z-[100] rounded-md bg-accent px-4 py-2.5 text-accent-contrast transition-[top] focus:top-4"
+        href="#main"
+      >
         Skip to content
       </a>
       <Header />
-      <main className="site-main" id="main">
+      <main className="relative z-10" id="main">
         <Hero />
         <Overview />
         <Projects />

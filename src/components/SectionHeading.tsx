@@ -6,10 +6,14 @@ type SectionHeadingProps = {
 
 export function SectionHeading({ eyebrow, title, description }: SectionHeadingProps) {
   return (
-    <header className="section-heading">
-      <p className="section-heading__eyebrow">{eyebrow}</p>
-      <h2 className="section-heading__title">{title}</h2>
-      {description ? <p className="section-heading__description">{description}</p> : null}
+    <header className="max-w-[46rem]">
+      <p className="font-mono text-[0.76rem] font-bold uppercase tracking-[0.1em] text-accent before:mr-2 before:text-green before:content-['~/']">
+        {eyebrow}
+      </p>
+      <h2 className="mt-2 font-mono text-[clamp(1.6rem,3vw,2.2rem)] font-semibold leading-tight tracking-[-0.04em]">
+        {title}
+      </h2>
+      {description ? <p className="mt-[0.6rem] text-[0.92rem] text-muted">{description}</p> : null}
     </header>
   );
 }
