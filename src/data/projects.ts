@@ -94,7 +94,7 @@ export const projects: Project[] = [
     title: 'SecOps-Scanner',
     summary: 'A DevSecOps CI/CD pipeline implementation using Jenkins, Docker-in-Docker, and Trivy. Automates container security auditing by scanning images for CVEs and enforcing build failure on critical vulnerabilities.',
     role: 'Security and DevSecOps project',
-    tags: ['Docker', 'Jenkins', 'Trivy', 'CI/CD'],
+    tags: ['Docker', 'Jenkins', 'Trivy', 'CI/CD', 'Security'],
     highlights: [
       'Build: Jenkins builds the target application container.',
       'Scan: Trivy scans the new image for Critical vulnerabilities.',
