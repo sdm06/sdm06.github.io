@@ -89,4 +89,17 @@ export const projects: Project[] = [
     repoUrl: 'https://github.com/sdm06/city-traffic-analytics',
     accent: '#a78bfa',
   },
+  {
+    id: 'secops-scanner',
+    title: 'SecOps-Scanner',
+    summary: 'A DevSecOps CI/CD pipeline implementation using Jenkins, Docker-in-Docker, and Trivy. Automates container security auditing by scanning images for CVEs and enforcing build failure on critical vulnerabilities.',
+    role: 'Security and DevSecOps project',
+    tags: ['Docker', 'Jenkins', 'Trivy', 'CI/CD'],
+    highlights: [
+      'Build: Jenkins builds the target application container.',
+      'Scan: Trivy scans the new image for Critical vulnerabilities.',
+    ],
+    repoUrl: 'https://github.com/sdm06/SecOps-Scanner',
+    accent: '#4cc9f0',
+  },
 ];

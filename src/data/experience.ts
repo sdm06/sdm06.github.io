@@ -20,7 +20,7 @@ export const experience: ExperienceItem[] = [
     location: 'Poznań, Poland',
     period: 'Aug 2025 – Nov 2025',
     description:
-      'Developed and deployed AutoCRM, a live customer-facing e-commerce platform built with React.js and Node.js, with seamless client-server communication.',
+      'Developed and deployed AutoCRM website, built with React.js and Node.js, with seamless client-server communication.',
     highlights: [
       'Configured Nginx reverse proxies and Docker containers to isolate environments and streamline CI/CD pipelines',
       'Integrated third-party APIs, including payment gateways and an AI chatbot, using n8n to automate service-to-service workflows',
