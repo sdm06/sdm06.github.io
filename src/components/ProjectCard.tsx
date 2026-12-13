@@ -1,18 +1,26 @@
 import type { CSSProperties } from 'react';
+import { useInView } from '../hooks/useInView';
 import type { Project } from '../types';
 import { ArrowUpRightIcon } from './Icons';
 import { ProjectIcon } from './ProjectIcon';
 
 type ProjectCardProps = {
   project: Project;
+  index?: number;
 };
 
-export function ProjectCard({ project }: ProjectCardProps) {
-  const style = { '--accent': project.accent } as CSSProperties;
+export function ProjectCard({ project, index = 0 }: ProjectCardProps) {
+  const { ref, inView } = useInView<HTMLElement>();
+  const style = {
+    '--accent': project.accent,
+    '--reveal-delay': `${Math.min(index, 6) * 55}ms`,
+  } as CSSProperties;
 
   return (
     <article
-      className="group overflow-hidden rounded-panel border border-line bg-surface transition-colors hover:border-[var(--accent)]"
+      className="reveal group relative overflow-hidden rounded-panel border border-line bg-surface transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-1 hover:border-[var(--accent)] hover:shadow-[0_18px_40px_-22px_var(--accent)] after:pointer-events-none after:absolute after:inset-x-0 after:top-0 after:h-px after:bg-[var(--accent)] after:opacity-0 after:transition-opacity after:duration-300 hover:after:opacity-100"
+      ref={ref}
+      data-visible={inView}
       style={style}
     >
       <div className="flex items-center gap-[0.35rem] border-b border-line bg-surface-strong px-3 py-[0.45rem]">
@@ -21,7 +29,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
         </span>
         <ProjectIcon
           projectId={project.id}
-          className="ml-auto size-4 flex-none text-muted transition-colors group-hover:text-[var(--accent)]"
+          className="ml-auto size-4 flex-none text-muted transition-colors duration-300 group-hover:text-[var(--accent)]"
         />
       </div>
 
@@ -42,7 +50,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
         <ul className="mt-[0.55rem] flex flex-wrap gap-[0.3rem] font-mono" aria-label="Technologies">
           {project.tags.slice(0, 5).map((tag) => (
             <li
-              className="rounded border border-line bg-surface px-[0.45rem] py-[0.15rem] text-[0.68rem] text-muted"
+              className="rounded border border-line bg-surface px-[0.45rem] py-[0.15rem] text-[0.68rem] text-muted transition-colors duration-300 group-hover:border-[color-mix(in_srgb,var(--accent)_45%,var(--color-line))]"
               key={tag}
             >
               {tag}
@@ -65,24 +73,24 @@ export function ProjectCard({ project }: ProjectCardProps) {
           <div className="mt-[0.7rem] flex flex-wrap gap-[0.8rem] border-t border-line pt-[0.6rem]">
             {project.repoUrl ? (
               <a
-                className="inline-flex items-center text-[0.84rem] font-semibold text-ink transition-colors hover:text-[var(--accent)]"
+                className="group/link inline-flex items-center text-[0.84rem] font-semibold text-ink transition-colors duration-200 hover:text-[var(--accent)]"
                 href={project.repoUrl}
                 target="_blank"
                 rel="noreferrer"
               >
                 Source
-                <ArrowUpRightIcon className="ml-1 size-3.5" />
+                <ArrowUpRightIcon className="ml-1 size-3.5 transition-transform duration-200 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
               </a>
             ) : null}
             {project.demoUrl ? (
               <a
-                className="inline-flex items-center text-[0.84rem] font-semibold text-ink transition-colors hover:text-[var(--accent)]"
+                className="group/link inline-flex items-center text-[0.84rem] font-semibold text-ink transition-colors duration-200 hover:text-[var(--accent)]"
                 href={project.demoUrl}
                 target="_blank"
                 rel="noreferrer"
               >
                 Demo
-                <ArrowUpRightIcon className="ml-1 size-3.5" />
+                <ArrowUpRightIcon className="ml-1 size-3.5 transition-transform duration-200 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
               </a>
             ) : null}
           </div>

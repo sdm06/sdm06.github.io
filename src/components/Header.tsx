@@ -11,10 +11,10 @@ const navLinks = [
 ];
 
 const tabBase =
-  'group relative inline-flex h-[34px] shrink-0 items-center whitespace-nowrap rounded-t-md border border-b-transparent border-line bg-surface-strong font-mono text-[0.76rem] transition-colors hover:border-[var(--tab-color)] hover:border-b-transparent hover:bg-surface hover:text-ink after:absolute after:-bottom-px after:h-0.5 after:bg-[var(--tab-color)] after:opacity-[0.65] after:transition-opacity hover:after:opacity-100 max-[680px]:h-[30px] max-[680px]:text-[0.7rem]';
+  'group relative inline-flex h-[34px] shrink-0 items-center whitespace-nowrap rounded-t-md border border-b-transparent border-line bg-surface-strong font-mono text-[0.76rem] transition-[background-color,border-color,color,transform] duration-200 hover:-translate-y-px hover:border-[var(--tab-color)] hover:border-b-transparent hover:bg-surface hover:text-ink after:absolute after:-bottom-px after:h-0.5 after:bg-[var(--tab-color)] after:opacity-[0.65] after:transition-opacity hover:after:opacity-100 max-[680px]:h-[30px] max-[680px]:text-[0.7rem]';
 
 const socialBase =
-  'group relative grid size-[34px] place-items-center rounded-md border border-line bg-surface text-muted transition-colors hover:border-[var(--social-color)] hover:text-[var(--social-color)] after:absolute after:inset-x-[0.35rem] after:-bottom-px after:h-0.5 after:bg-[var(--social-color)] after:opacity-[0.65] after:transition-opacity hover:after:opacity-100 [&_svg]:size-4 max-[680px]:size-[30px] max-[680px]:[&_svg]:size-3.5';
+  'group relative grid size-[34px] place-items-center rounded-md border border-line bg-surface text-muted transition-[background-color,border-color,color,transform] duration-200 hover:-translate-y-px hover:border-[var(--social-color)] hover:text-[var(--social-color)] after:absolute after:inset-x-[0.35rem] after:-bottom-px after:h-0.5 after:bg-[var(--social-color)] after:opacity-[0.65] after:transition-opacity hover:after:opacity-100 [&_svg]:size-4 max-[680px]:size-[30px] max-[680px]:[&_svg]:size-3.5';
 
 const github = profile.socials.find((social) => social.label === 'GitHub');
 const linkedin = profile.socials.find((social) => social.label === 'LinkedIn');

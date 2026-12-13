@@ -1,19 +1,20 @@
 import { profile } from '../data/profile';
+import { projects } from '../data/projects';
 
 const stats = [
-  { value: '5', label: 'projects' },
+  { value: String(projects.length), label: 'projects' },
   { value: '2', label: 'production roles' },
   { value: '2027', label: 'BSc expected' },
 ];
 
 const buttonBase =
-  'inline-flex min-h-[42px] items-center justify-center gap-2 rounded-md px-4 py-[0.6rem] font-mono text-[0.88rem] font-bold transition';
+  'inline-flex min-h-[42px] items-center justify-center gap-2 rounded-md px-4 py-[0.6rem] font-mono text-[0.88rem] font-bold transition-[background-color,border-color,color,transform,box-shadow] duration-200 active:translate-y-0';
 
 export function Hero() {
   return (
     <section className="pb-6 pt-10 max-[680px]:pt-9 lg:pt-16" id="top">
       <div className="mx-auto grid w-full max-w-[1120px] items-center gap-8 px-5 max-[680px]:px-3 lg:grid-cols-[minmax(0,1.15fr)_minmax(320px,0.85fr)] lg:gap-16">
-        <div>
+        <div className="hero-stagger">
           <p className="inline-flex items-center gap-2 font-mono text-[0.78rem] font-semibold uppercase tracking-[0.08em] text-muted">
             <span className="font-mono font-bold text-accent" aria-hidden="true">
               $
@@ -32,13 +33,13 @@ export function Hero() {
 
           <div className="mt-6 flex flex-wrap gap-3">
             <a
-              className={`${buttonBase} border border-transparent bg-accent text-accent-contrast hover:-translate-y-px hover:bg-accent-strong`}
+              className={`${buttonBase} border border-transparent bg-accent text-accent-contrast hover:-translate-y-0.5 hover:bg-accent-strong hover:shadow-[0_12px_28px_-14px_var(--color-accent)]`}
               href="#projects"
             >
               View projects
             </a>
             <a
-              className={`${buttonBase} border border-line bg-surface text-ink hover:border-accent`}
+              className={`${buttonBase} border border-line bg-surface text-ink hover:-translate-y-0.5 hover:border-accent hover:shadow-[0_12px_28px_-16px_var(--color-accent)]`}
               href="#contact"
             >
               Contact
@@ -58,7 +59,7 @@ export function Hero() {
         </div>
 
         <div
-          className="max-w-[640px] overflow-hidden rounded-[10px] border border-line bg-surface shadow-panel lg:max-w-none"
+          className="hero-rise max-w-[640px] overflow-hidden rounded-[10px] border border-line bg-surface shadow-panel transition-[border-color,box-shadow] duration-300 hover:border-accent/40 hover:shadow-[0_24px_70px_-34px_var(--color-accent)] lg:max-w-none"
           aria-label="Profile summary"
         >
           <div
@@ -110,6 +111,12 @@ export function Hero() {
               uptime
             </p>
             <p className="break-words pl-[1.1rem] text-muted">up 4 days, 2:17</p>
+            <p className="mt-[0.45rem] text-ink">
+              <span className="font-mono font-bold text-accent" aria-hidden="true">
+                sviatoslav@portfolio:~$
+              </span>
+              <span className="terminal-caret ml-1" aria-hidden="true" />
+            </p>
           </div>
 
           <div

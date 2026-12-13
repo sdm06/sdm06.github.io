@@ -10,6 +10,7 @@ export const projectFilters = [
   'Docker',
   'GCP',
   'Security',
+  'Supabase',
 ];
 
 export const projects: Project[] = [
@@ -59,6 +60,22 @@ export const projects: Project[] = [
     accent: '#f472b6',
   },
   {
+    id: 'password-manager',
+    title: 'pm — Password Manager',
+    summary:
+      'A local-first password manager in Rust with one encrypted vault shared by a terminal CLI and a desktop GUI, plus importers for the exports people actually have.',
+    role: 'Rust security tool',
+    year: '2026',
+    tags: ['Rust', 'Security', 'Cryptography', 'CLI', 'GUI', 'Argon2id'],
+    highlights: [
+      'Argon2id key derivation and XChaCha20-Poly1305 authenticated encryption',
+      'Shared vault, generator and clipboard logic behind both CLI and GUI',
+      'Imports from Bitwarden, LastPass, KeePass, 1Password, Chrome and pass',
+    ],
+    repoUrl: 'https://github.com/sdm06/password-manager',
+    accent: '#e0af68',
+  },
+  {
     id: 'quizloop',
     title: 'QuizLoop',
     summary:
@@ -73,6 +90,22 @@ export const projects: Project[] = [
     ],
     repoUrl: 'https://github.com/sdm06/quizloop',
     accent: '#60a5fa',
+  },
+  {
+    id: 'web-app-template',
+    title: 'SaaS Web App Template',
+    summary:
+      'A production-ready SaaS foundation with Next.js 16, Supabase auth, Stripe billing and row-level security, plus a typed demo mode that runs without any keys.',
+    role: 'Full-stack starter kit',
+    year: '2026',
+    tags: ['Next.js', 'TypeScript', 'Supabase', 'Stripe', 'Tailwind CSS', 'Security'],
+    highlights: [
+      'Supabase Auth with OAuth, password reset and cookie session refresh',
+      'Stripe Checkout, billing portal and verified idempotent webhooks',
+      'RLS migrations, strict TypeScript, Zod, Vitest and Playwright CI',
+    ],
+    repoUrl: 'https://github.com/sdm06/web-app-template',
+    accent: '#9ece6a',
   },
   {
     id: 'city-traffic-analytics',
@@ -92,12 +125,15 @@ export const projects: Project[] = [
   {
     id: 'secops-scanner',
     title: 'SecOps-Scanner',
-    summary: 'A DevSecOps CI/CD pipeline implementation using Jenkins, Docker-in-Docker, and Trivy. Automates container security auditing by scanning images for CVEs and enforcing build failure on critical vulnerabilities.',
-    role: 'Security and DevSecOps project',
-    tags: ['Docker', 'Jenkins', 'Trivy', 'CI/CD', 'Security'],
+    summary:
+      'A DevSecOps pipeline that builds a Node.js container in Jenkins, scans it with Trivy, and fails the build on critical CVEs before anything reaches production.',
+    role: 'DevSecOps pipeline',
+    year: '2025',
+    tags: ['Docker', 'Jenkins', 'Trivy', 'CI/CD', 'Security', 'Node.js'],
     highlights: [
-      'Build: Jenkins builds the target application container.',
-      'Scan: Trivy scans the new image for Critical vulnerabilities.',
+      'Jenkins and Docker-in-Docker build the target application image',
+      'Trivy security gate blocks the pipeline on any CRITICAL CVE',
+      'Nix dev shell and intentionally vulnerable app reproduce the demo',
     ],
     repoUrl: 'https://github.com/sdm06/SecOps-Scanner',
     accent: '#4cc9f0',

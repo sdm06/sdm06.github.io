@@ -3,7 +3,7 @@ import { Panel } from './Panel';
 
 export function Skills() {
   return (
-    <Panel id="skills" title="toolbox" path="stack.json" className="lg:col-span-5">
+    <Panel id="skills" title="toolbox" path="stack.json" className="lg:col-span-5" revealDelay={80}>
       <div className="mt-[0.85rem] grid gap-[0.9rem]">
         {skillGroups.map((group) => (
           <div key={group.title}>

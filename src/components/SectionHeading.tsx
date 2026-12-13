@@ -1,3 +1,5 @@
+import { useInView } from '../hooks/useInView';
+
 type SectionHeadingProps = {
   eyebrow: string;
   title: string;
@@ -5,8 +7,10 @@ type SectionHeadingProps = {
 };
 
 export function SectionHeading({ eyebrow, title, description }: SectionHeadingProps) {
+  const { ref, inView } = useInView<HTMLElement>();
+
   return (
-    <header className="max-w-[46rem]">
+    <header className="reveal max-w-[46rem]" ref={ref} data-visible={inView}>
       <p className="font-mono text-[0.76rem] font-bold uppercase tracking-[0.1em] text-accent before:mr-2 before:text-green before:content-['~/']">
         {eyebrow}
       </p>

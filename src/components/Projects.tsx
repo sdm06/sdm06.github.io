@@ -29,8 +29,8 @@ export function Projects() {
             <button
               className={
                 filter === activeFilter
-                  ? 'rounded border border-accent bg-accent px-3 py-[0.35rem] font-mono text-[0.78rem] text-accent-contrast transition-colors'
-                  : 'rounded border border-line bg-transparent px-3 py-[0.35rem] font-mono text-[0.78rem] text-muted transition-colors hover:border-accent hover:text-ink'
+                  ? 'rounded border border-accent bg-accent px-3 py-[0.35rem] font-mono text-[0.78rem] text-accent-contrast transition-[background-color,border-color,color,transform] duration-200 active:scale-95'
+                  : 'rounded border border-line bg-transparent px-3 py-[0.35rem] font-mono text-[0.78rem] text-muted transition-[background-color,border-color,color,transform] duration-200 hover:border-accent hover:text-ink active:scale-95'
               }
               key={filter}
               type="button"
@@ -43,8 +43,8 @@ export function Projects() {
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {visibleProjects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
+          {visibleProjects.map((project, index) => (
+            <ProjectCard key={`${activeFilter}-${project.id}`} project={project} index={index} />
           ))}
         </div>
 

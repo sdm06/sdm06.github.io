@@ -1,20 +1,28 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
+import { useInView } from '../hooks/useInView';
 
 type PanelProps = {
   id?: string;
   title: string;
   path?: string;
   className?: string;
+  revealDelay?: number;
   children: ReactNode;
 };
 
-export function Panel({ id, title, path, className = '', children }: PanelProps) {
+export function Panel({ id, title, path, className = '', revealDelay = 0, children }: PanelProps) {
   const headingId = id ? `${id}-title` : undefined;
+  const { ref, inView } = useInView<HTMLElement>();
+  const style =
+    revealDelay > 0 ? ({ '--reveal-delay': `${revealDelay}ms` } as CSSProperties) : undefined;
 
   return (
     <article
-      className={`overflow-hidden rounded-panel border border-line bg-surface ${className}`.trim()}
+      className={`reveal overflow-hidden rounded-panel border border-line bg-surface ${className}`.trim()}
       id={id}
+      ref={ref}
+      data-visible={inView}
+      style={style}
       aria-labelledby={headingId}
     >
       <div

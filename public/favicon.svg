@@ -1,10 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Sviatoslav Diachuk">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#8b6cff" />
-      <stop offset="1" stop-color="#22d3ee" />
+      <stop offset="0" stop-color="#7aa2f7" />
+      <stop offset="0.55" stop-color="#bb9af7" />
+      <stop offset="1" stop-color="#9ece6a" />
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="16" fill="url(#g)" />
-  <text x="32" y="42" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#ffffff">SD</text>
+  <rect width="64" height="64" rx="15" fill="#080a0f" />
+  <rect x="3" y="3" width="58" height="58" rx="12.5" fill="none" stroke="url(#g)" stroke-width="4" />
+  <path
+    d="M19 21 29 32 19 43"
+    fill="none"
+    stroke="url(#g)"
+    stroke-width="6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <rect x="34" y="38" width="14" height="6" rx="2.5" fill="#9ece6a" />
 </svg>

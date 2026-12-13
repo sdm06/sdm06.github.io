@@ -3,7 +3,7 @@ import { Panel } from './Panel';
 
 export function Education() {
   return (
-    <Panel id="education" title="education" path="degree.txt" className="lg:col-span-5">
+    <Panel id="education" title="education" path="degree.txt" className="lg:col-span-5" revealDelay={80}>
       <p className="mt-[0.7rem] text-[0.9rem] text-muted">{education.degree}</p>
       <p className="mt-[0.35rem] text-[0.85rem] text-muted">
         {education.school} · {education.location}

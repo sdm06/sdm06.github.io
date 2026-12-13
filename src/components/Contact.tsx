@@ -35,7 +35,11 @@ export function Contact() {
               {profile.email}
             </a>
             <button
-              className="grid h-[34px] min-w-[46px] flex-none place-items-center rounded-md border border-line bg-transparent px-2 font-mono text-[0.65rem] font-bold text-muted transition-colors hover:border-accent hover:text-accent"
+              className={`grid h-[34px] min-w-[46px] flex-none place-items-center rounded-md border bg-transparent px-2 font-mono text-[0.65rem] font-bold transition-[background-color,border-color,color,transform] duration-200 active:scale-95 ${
+                copied
+                  ? 'border-green text-green'
+                  : 'border-line text-muted hover:border-accent hover:text-accent'
+              }`}
               type="button"
               onClick={copyEmail}
               aria-label={copied ? 'Email copied' : 'Copy email address'}

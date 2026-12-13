@@ -11,6 +11,7 @@ type PixelParticle = {
   speed: number;
   phase: number;
   color: readonly [number, number, number];
+  accent: boolean;
 };
 
 const colors: readonly (readonly [number, number, number])[] = [
@@ -18,6 +19,12 @@ const colors: readonly (readonly [number, number, number])[] = [
   [46, 72, 128],
   [56, 86, 152],
   [66, 100, 176],
+];
+
+const accentColors: readonly (readonly [number, number, number])[] = [
+  [122, 162, 247],
+  [187, 154, 247],
+  [158, 206, 106],
 ];
 
 const particleCount = 132;
@@ -45,18 +52,22 @@ export function PixelField() {
     const particles: PixelParticle[] = Array.from({ length: particleCount }, (_, index) => {
       const angle = index * 2.399963229728653;
       const radius = 4 + Math.sqrt(index) * 4.4;
+      const accent = index % 11 === 0;
 
       return {
         x: pointer.x + Math.cos(angle) * radius,
         y: pointer.y + Math.sin(angle) * radius,
         offsetX: Math.cos(angle) * radius,
         offsetY: Math.sin(angle) * radius,
-        size: index % 6 === 0 ? 8 : index % 2 === 0 ? 7 : 6,
-        alpha: 0.3 + (index % 5) * 0.06,
+        size: accent ? 8 : index % 6 === 0 ? 8 : index % 2 === 0 ? 7 : 6,
+        alpha: accent ? 0.34 : 0.3 + (index % 5) * 0.06,
         fade: 1 - (radius / maxRadius) * 0.5,
         speed: 0.06 + (index % 7) * 0.006,
         phase: index * 0.61,
-        color: colors[index % colors.length],
+        color: accent
+          ? accentColors[Math.floor(index / 11) % accentColors.length]
+          : colors[index % colors.length],
+        accent,
       };
     });
 
@@ -105,8 +116,12 @@ export function PixelField() {
           particle.y += (nextY - particle.y) * particle.speed;
 
           const [red, green, blue] = particle.color;
+          const pulse = particle.accent
+            ? 0.55 + Math.sin(time / 720 + particle.phase) * 0.45
+            : 1;
           context.fillStyle = `rgb(${red}, ${green}, ${blue})`;
-          context.globalAlpha = particle.alpha * particle.fade * (pointer.active ? 1 : 0.42);
+          context.globalAlpha =
+            particle.alpha * particle.fade * (pointer.active ? 1 : 0.42) * pulse;
           context.fillRect(
             Math.round(particle.x),
             Math.round(particle.y),
