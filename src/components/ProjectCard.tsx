@@ -89,7 +89,7 @@ export function ProjectCard({ project, index = 0 }: ProjectCardProps) {
                 target="_blank"
                 rel="noreferrer"
               >
-                Demo
+                Live Demo
                 <ArrowUpRightIcon className="ml-1 size-3.5 transition-transform duration-200 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
               </a>
             ) : null}

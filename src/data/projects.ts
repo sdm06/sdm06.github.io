@@ -105,6 +105,7 @@ export const projects: Project[] = [
       'RLS migrations, strict TypeScript, Zod, Vitest and Playwright CI',
     ],
     repoUrl: 'https://github.com/sdm06/web-app-template',
+    demoUrl: 'https://web-app-template-delta.vercel.app/',
     accent: '#9ece6a',
   },
   {
